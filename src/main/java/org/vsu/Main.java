@@ -9,8 +9,9 @@ public class Main {
         c.add("Second");
         c.add("Third");
         System.out.println("Size before removing: " + c.size());
+        System.out.println("Container before removing: " + c);
         String removed = c.remove(1);
         System.out.println("Removed: " + removed);
-        System.out.println("First element after removing: " + c.get(1));
+        System.out.println("Container after removing: " + c);
     }
 }
