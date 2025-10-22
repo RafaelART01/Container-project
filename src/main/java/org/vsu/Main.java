@@ -7,7 +7,10 @@ public class Main {
         Container<String> c = new Container<>();
         c.add("First");
         c.add("Second");
-        System.out.println("Size: " + c.size());
-        System.out.println("Element 0: " + c.get(0));
+        c.add("Third");
+        System.out.println("Size before removing: " + c.size());
+        String removed = c.remove(1);
+        System.out.println("Removed: " + removed);
+        System.out.println("First element after removing: " + c.get(1));
     }
 }

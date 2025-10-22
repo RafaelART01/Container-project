@@ -25,6 +25,24 @@ public class Container<T> {
         return (T) elements[index];
     }
 
+    @SuppressWarnings("unchecked")
+    public T remove(int index){
+        if (index < 0 || index >= size){
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+
+        T removed = (T) elements[index];
+
+        for (int i = index; i < size - 1; i++){
+            elements[i] = elements[i+1];
+        }
+
+        elements[size-1] = null;
+        size--;
+
+        return removed;
+    }
+
     public int size(){
         return size;
     }
