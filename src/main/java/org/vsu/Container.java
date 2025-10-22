@@ -66,7 +66,7 @@ public class Container<T> {
     }
 
     private void resize(){
-        int newCapacity = elements.length;
+        int newCapacity = elements.length * 2;
         Object[] newElements = new Object[newCapacity];
         for (int i = 0; i < elements.length; i++){
             newElements[i] = elements[i];
