@@ -27,4 +27,43 @@ public class ContainerTest {
         assertEquals(1, c.size());
         assertEquals("Second", c.get(0));
     }
+
+    @Test
+    void TestGetOutOfBounds(){
+        Container<Integer> c = new Container<>();
+        c.add(1);
+        assertThrows(IndexOutOfBoundsException.class, ()->c.get(1));
+        assertThrows(IndexOutOfBoundsException.class, ()->c.get(-1));
+    }
+
+    @Test
+    void TestRemoveOutOfBounds(){
+        Container<Integer> c = new Container<>();
+        c.add(1);
+        assertThrows(IndexOutOfBoundsException.class, ()->c.remove(5));
+        assertThrows(IndexOutOfBoundsException.class, ()->c.remove(-1));
+    }
+
+    @Test
+    void TestResize(){
+        Container<Integer> c = new Container<>();
+        for (int i = 0; i < 15; i++){
+            c.add(i);
+        }
+        assertEquals(15, c.size());
+        assertEquals(14, c.get(14));
+    }
+
+    @Test
+    void TestToString(){
+        Container<Integer> c = new Container<>();
+        assertEquals("[]", c.toString());
+
+        c.add(10);
+        c.add(20);
+        assertEquals("[10, 20]", c.toString());
+
+        c.remove(0);
+        assertEquals("[20]", c.toString());
+    }
 }
